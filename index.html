@@ -8,321 +8,196 @@
       content="Scene Graph Structured Intelligence (SG-SI): a research series on scene graphs as the structured bridge between multimodal perception, reasoning, and generation."
     />
     <title>Scene Graph Structured Intelligence</title>
-
-      <!-- Fonts -->
-    <link href="https://fonts.googleapis.com" rel="preconnect">
-    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="apple-touch-icon" href="assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
     <script defer src="app.js"></script>
   </head>
   <body>
-    <div class="page-noise" aria-hidden="true"></div>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="#top" aria-label="Scene Graph Structured Intelligence home">
-          <span class="brand-mark">SG</span>
-          <span class="brand-text">
-            <strong>Scene Graph</strong>
-            <span>Structured Intelligence</span>
-          </span>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="#top" aria-label="Scene Graph Structured Intelligence, back to top">
+          <img class="brand__logo" src="assets/logo.png" alt="" width="36" height="36" />
+          <span class="brand__name">SG-SI<span class="brand__sub">Scene Graph Structured Intelligence</span></span>
         </a>
-        <nav class="nav" aria-label="Primary">
-          <a href="#vision">Motivation</a>
-          <a href="#research">Research</a>
+        <nav class="nav" aria-label="Sections">
+          <a href="#idea">Idea</a>
+          <a href="#tracks">Research</a>
           <a href="#workshop">Workshop</a>
-          <a href="#survey">Survey</a>
+          <a href="#resources">Resources</a>
         </nav>
       </div>
     </header>
 
     <main id="top">
-      <section id="vision" class="hero reveal">
-        <div class="hero-head">
-          <p class="eyebrow">Research Series</p>
-          <h1>Scene Graph <span>Structured Intelligence</span></h1>
-        </div>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <p class="eyebrow"><span class="dot"></span> Research Series</p>
+          <h1 id="hero-title">Scene Graph <em>Structured</em> Intelligence</h1>
+          <p class="hero__lead">
+            Objects become nodes, relations become edges. We use <strong>scene graphs</strong> as the explicit
+            structure that links comprehension, reasoning and generation across text, image, video, 3D and 4D,
+            bringing controllability, explainability and generalization to multimodal foundation models.
+          </p>
 
-        <div class="hero-layout">
-          <div class="hero-copy">
-            <p class="hero-lead">
-              A research thread on <span class="highlight-term">scene graphs</span>  as the explicit structural representations
-              connecting and facilitating comprehension, reasoning, and generation across text,
-              image, video, 3D, and 4D worlds, etc.
-              As multimodal foundation models grow more capable, <span class="highlight-term">scene graphs</span> are expected to
-              offer the missing bias toward better controllability, explainability, and
-              stronger generalization.
-            </p>
-            <!-- <p class="hero-body">
-              As multimodal foundation models grow more capable, scene graphs
-              offer the missing bias toward controllability, explainability, and
-              stronger generalization.
-            </p> -->
+          <div class="stage">
+            <figure class="stage__photo">
+              <img
+                src="assets/hero-scene.webp"
+                alt="A street scene with a cyclist, a parked car, a woman walking a dog and a bench, overlaid by a glowing scene graph that connects the objects."
+                width="1536"
+                height="1024"
+              />
+              <figcaption><span class="tag">scene</span></figcaption>
+            </figure>
+            <div class="stage__arrow" aria-hidden="true">
+              <svg viewBox="0 0 60 24"><path d="M2 12h50m-10-8 10 8-10 8" /></svg>
+              <span>parse</span>
+            </div>
+            <div class="stage__graph">
+              <svg id="hero-graph" role="img" aria-label="Animated scene graph: cyclist riding bicycle, woman holding leash, leash tied to dog, dog next to bench, car parked by tree, traffic light near tree, lamppost behind bench."></svg>
+              <span class="tag tag--graph">scene graph</span>
+            </div>
           </div>
 
-          <div class="hero-visual panel">
-            <img
-              class="hero-cover"
-              src="assets/sg-cover.png"
-              alt="Scene Graph Structured Intelligence cover figure"
-            />
+          <div class="track-chips" aria-label="Research directions">
+            <a href="#track-parsing" class="chip"><b>I</b> SG Generation / Parsing <i id="count-parsing"></i></a>
+            <a href="#track-reasoning" class="chip"><b>II</b> Cross-modal Comprehension / Reasoning <i id="count-reasoning"></i></a>
+            <a href="#track-generation" class="chip"><b>III</b> Cross-modal Generation <i id="count-generation"></i></a>
           </div>
         </div>
+      </section>
 
-        <div class="vision-layout hero-vision">
-          <figure class="panel vision-figure">
+      <section id="idea" class="idea" aria-labelledby="idea-title">
+        <div class="wrap idea__grid">
+          <figure class="idea__figure">
             <img
-              src="assets/intro-SG.png"
-              alt="Scene graph examples across image, text, and video inputs."
+              src="assets/intro-sg.webp"
+              alt="Scene graph examples: an image scene graph, a text scene graph and a video scene graph of a man with a skateboard on a bench."
+              width="1400"
+              height="1399"
+              loading="lazy"
             />
-            <figcaption>
-              <em>Scene graphs (SGs) unify objects, attributes, and relationships across vairous modalities, serving as a structured interface for
-              image, text, video, 3D, and 4D representations.</em>
-            </figcaption>
+            <figcaption>One scene, three modalities: image, text and video scene graphs share objects, attributes and relations.</figcaption>
           </figure>
+          <div class="idea__copy">
+            <p class="eyebrow"><span class="dot"></span> Why it matters</p>
+            <h2 id="idea-title">Structure is the missing inductive bias</h2>
+            <p class="justify">
+              A scene graph is a topological description of a scene: nodes encode objects, attributes or regions,
+              and edges encode pairwise relations. Because this structure is explicit, a scene becomes decomposable,
+              editable and easy to align across modalities, from 2D images to dynamic 4D worlds.
+            </p>
+            <ol class="gains">
+              <li><span>01</span><div><h3>Cross-modal alignment</h3><p>Finer-grained matching between vision and language.</p></div></li>
+              <li><span>02</span><div><h3>Multimodal fusion</h3><p>Semantic-level feature learning over objects and relations.</p></div></li>
+              <li><span>03</span><div><h3>Controllable modeling</h3><p>Structured representations that steer reasoning and generation.</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </section>
 
-          <article class="vision-copy">
+      <section id="tracks" class="tracks" aria-label="Research">
+        <div class="wrap" id="track-root"></div>
+      </section>
+
+      <section id="workshop" class="community" aria-labelledby="workshop-title">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="section-node" aria-hidden="true"></span>
             <div>
-              <p>
-                A <span class="highlight-term">scene graph</span> is a topological structure representing a scene
-                described in text, image, video, or other modalities. Nodes encode
-                object categories, attributes, or regions; edges encode pair-wise
-                relationships. That explicit structure makes <span class="highlight-term">scene graphs</span> a natural
-                bridge from perception to reasoning and generation.
-              </p>
-              <p>
-                <span class="highlight-term">Scene graphs</span>  provide a structured and interpretable representation
-                of objects, attributes, and relationships in 2D, 3D, and even 4D
-                scenes. They make complex scenes decomposable, editable, and
-                easier to align across modalities.
-              </p>
-              <p>
-                With multimodal foundation models rapidly scaling, integrating
-                <span class="highlight-term">scene graphs</span> can be benefitial: offerring
-                controllability, explainability, and stronger generalization
-                across domains, viewpoints, and input types.
-              </p>
+              <p class="eyebrow"><span class="dot"></span> Community</p>
+              <h2 id="workshop-title">Workshop</h2>
             </div>
-            <div class="vision-points">
-              <article>
-                <span>01</span>
-                <h3>Improving cross-modal alignment</h3>
-                <p>More fine-grained vision-text matching.</p>
-              </article>
-              <article>
-                <span>02</span>
-                <h3>Enhancing multimodal fusion</h3>
-                <p>Semantic-level feature learning.</p>
-              </article>
-              <article>
-                <span>03</span>
-                <h3>More controllable task modeling</h3>
-                <p>Highly structured modal representation.</p>
-              </article>
+          </div>
+          <article class="card card--feature">
+            <div class="card__media card__media--cover">
+              <img src="assets/sg-cover.webp" alt="Scene Graph Structured Intelligence emblem: a central graph linking comprehension and generation icons." width="1368" height="540" loading="lazy" />
+            </div>
+            <div class="card__body">
+              <div class="badges"><span class="badge badge--coral">WACV 2026</span><span class="badge">Workshop</span></div>
+              <h3>SG4SI @ WACV 2026: Scene Graph for Structured Intelligence</h3>
+              <p class="justify">
+                The community venue of the series, bringing together structured scene representation, multimodal
+                reasoning, controllable generation and embodied intelligence in one program.
+              </p>
+              <div class="actions">
+                <a class="btn btn--solid" href="https://scene-graph.github.io/SG4SI-WACV26/" target="_blank" rel="noreferrer">Workshop page</a>
+              </div>
             </div>
           </article>
-
         </div>
       </section>
 
-      <section id="research" class="section reveal">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Flagship Research</p>
-            <!-- <h2>Three connected directions, one structured agenda.</h2> -->
-          </div>
-          <!-- <p class="section-intro">
-            SG-SI treats scene graphs as an explicit interface layer:
-            representing scenes, improving multimodal understanding, and
-            guiding controllable generation.
-          </p> -->
-        </div>
-
-        <div class="thread-grid">
-          <a class="thread-card theme-amber" href="#research">
-            <p class="thread-card__eyebrow">Track 01</p>
-            <h3>Scene Graph Generation / Parsing</h3>
-            <p>From 4D dynamic scenes to universal cross-modal parsers.</p>
-          </a>
-          <a class="thread-card theme-sage" href="#research">
-            <p class="thread-card__eyebrow">Track 02</p>
-            <h3>Cross-modal Comprehension / Reasoning</h3>
-            <p>Use structure to align language, video, 3D scenes, translation, and IE.</p>
-          </a>
-          <a class="thread-card theme-sky" href="#research">
-            <p class="thread-card__eyebrow">Track 03</p>
-            <h3>Cross-modal Generation</h3>
-            <p>Turn scene structure into explicit guidance for image and video synthesis.</p>
-          </a>
-        </div>
-      <!-- </section>
-
-      <section id="research" class="section reveal"> -->
-        <div class="section-head">
-          <!-- <div>
-            <p class="eyebrow">Research Threads</p>
-            <h2>Flagship works across the SG-SI research line.</h2>
-          </div>
-          <p class="section-intro">
-            Each project card links outward and includes a built-in visual slot,
-            so you can later swap in the final PNG illustration for each paper
-            without changing the page structure.
-          </p> -->
-        </div>
-        <div id="research-sections" class="research-sections"></div>
-      </section>
-
-      <section id="workshop" class="section reveal">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Workshops</p>
-          </div>
-        </div>
-
-        <article class="panel workshop-feature">
-          <div class="workshop-feature__visual">
-            <span class="workshop-badge">WACV26</span>
-            <div class="workshop-feature__frame">
-              <strong>Scene Graph for Structured Intelligence</strong>
-              <p>Workshop series page and community hub</p>
+      <section id="resources" class="community" aria-labelledby="resources-title">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="section-node section-node--coral" aria-hidden="true"></span>
+            <div>
+              <p class="eyebrow"><span class="dot"></span> Resources</p>
+              <h2 id="resources-title">Survey &amp; Reading List</h2>
             </div>
           </div>
-          <div class="workshop-feature__body">
-            <div class="workshop-feature__meta">
-              <span class="meta-pill">Featured workshop</span>
-              <span class="meta-pill meta-pill--soft">Community event</span>
-            </div>
-            <h3>SG4SI @ WACV 2026</h3>
-            <p class="workshop-feature__lead">
-              A focal workshop that brings the SG-SI thread into public view:
-              structured scene representation, multimodal reasoning,
-              controllable generation, and embodied intelligence under one
-              community-facing program.
-            </p>
-            <p>
-              It serves as the public face of the series, creating a visible
-              entry point for collaborators, benchmark discussions, invited
-              talks, and future positioning of scene graphs in structured
-              multimodal intelligence.
-            </p>
-            <div class="mini-points">
-              <span>Research visibility</span>
-              <span>Community building</span>
-              <span>Future directions</span>
-            </div>
-            <div class="card-actions">
-              <a class="btn btn-primary" href="https://scene-graph.github.io/SG4SI-WACV26/" target="_blank" rel="noreferrer">
-                Workshop page
-              </a>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section id="survey" class="section reveal">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Survey</p>
-          </div>
-        </div>
-
-        <div class="survey-stack">
-          <article class="panel survey-row survey-row--survey">
-            <div class="survey-row__showcase">
-              <div class="survey-showcase-card">
-                <span class="meta-pill meta-pill--gold">Coming soon</span>
-                <strong>SG-SI Survey</strong>
-                <p>
-                  A forthcoming synthesis of the SG-SI landscape: tasks,
-                  benchmarks, methods, and open problems across structured
-                  multimodal intelligence.
-                </p>
+          <article class="card card--resource">
+            <div class="card__media card__media--list" aria-hidden="true">
+              <div class="repo">
+                <div class="repo__bar"><i></i><i></i><i></i></div>
+                <ul>
+                  <li><b></b>Papers</li>
+                  <li><b></b>Datasets</li>
+                  <li><b></b>Codebases</li>
+                  <li><b></b>Applications</li>
+                </ul>
               </div>
             </div>
-            <div class="survey-row__detail">
-              <div class="survey-row__meta">
-                <span class="meta-pill">Survey paper</span>
-                <span class="meta-pill meta-pill--gold">In preparation</span>
-              </div>
-              <h3>Systematic landscape review</h3>
-              <h4>Taxonomy, methods, and open challenges</h4>
-              <p>
-                This module is reserved for the survey paper that will organize
-                the SG-SI thread from a higher level: what counts as scene
-                graph structured intelligence, how existing approaches differ,
-                which evaluation settings are still missing, and where the most
-                important opportunities lie.
-              </p>
-              <div class="resource-pills">
-                <span>Taxonomy</span>
-                <span>Method landscape</span>
-                <span>Open problems</span>
-              </div>
-              <span class="survey-link-placeholder">Link will be added when available</span>
-            </div>
-          </article>
-
-          <article class="panel survey-row survey-row--repo">
-            <div class="survey-row__showcase">
-              <div class="survey-showcase-card">
-                <span class="meta-pill meta-pill--soft">Community curated</span>
-                <strong>Awesome Scene Graph Generation</strong>
-                <p>
-                  A living repository that tracks the broader scene graph
-                  landscape, including papers, applications, and community
-                  resources.
-                </p>
-                <div class="resource-pills resource-pills--showcase">
-                  <span>Papers</span>
-                  <span>Applications</span>
-                  <span>Resources</span>
-                </div>
-              </div>
-            </div>
-            <div class="survey-row__detail">
-              <div class="survey-row__meta">
-                <span class="meta-pill">Community resource</span>
-                <span class="meta-pill meta-pill--gold">GitHub repository</span>
-              </div>
+            <div class="card__body">
+              <div class="badges"><span class="badge">GitHub</span><span class="badge badge--soft">Community curated</span></div>
               <h3>Awesome Scene Graph Generation</h3>
-              <h4>Curated resources for the broader scene graph landscape</h4>
-              <p>
-                This repository systematizes scene graph generation and adjacent
-                SG-SI directions through a continuously maintained collection of
-                resources: paper lists, datasets, codebases, and broader
-                community updates.
+              <p class="justify">
+                A continuously maintained collection of scene graph papers, datasets, codebases and applications,
+                covering generation and adjacent SG-SI directions.
               </p>
-              <div class="resource-pills">
-                <span>Paper collections</span>
-                <span>Datasets and tools</span>
-                <span>Community updates</span>
+              <div class="actions">
+                <a class="btn btn--solid" href="https://github.com/scene-graph/Awesome-Scene-Graph-Generation" target="_blank" rel="noreferrer">GitHub repo</a>
               </div>
-              <div class="card-actions">
-                <a
-                  class="btn"
-                  href="https://github.com/scene-graph/Awesome-Scene-Graph-Generation"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub repo
-                </a>
+            </div>
+          </article>
+          <article class="card card--resource card--muted">
+            <div class="card__media card__media--list" aria-hidden="true">
+              <div class="survey-mark">
+                <span></span><span></span><span></span><span></span>
               </div>
+            </div>
+            <div class="card__body">
+              <div class="badges"><span class="badge badge--coral">In preparation</span><span class="badge">Survey</span></div>
+              <h3>SG-SI Survey</h3>
+              <p class="justify">
+                A forthcoming review of scene graph structured intelligence: taxonomy, methods, benchmarks and open
+                problems. The link will be added once it is available.
+              </p>
             </div>
           </article>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>&copy; Copyright <span id="year"></span> Scene Graph Structured Intelligence (SG-SI). All rights reserved.</p>
-      <p>
-        Contact:
-        <a href="https://haofei.vip/" target="_blank" rel="noreferrer">Hao Fei</a>
-        (<a href="mailto:haofei7419@gmail.com">haofei7419@gmail.com</a>);
-        <a href="https://sqwu.top/" target="_blank" rel="noreferrer">Shengqiong Wu</a>
-        (<a href="mailto:shengqiongwu@gmail.com">shengqiongwu@gmail.com</a>).
-      </p>
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>&copy; 2026 Scene Graph Structured Intelligence (SG-SI)</p>
+        <p>
+          Contact:
+          <a href="https://haofei.vip/" target="_blank" rel="noreferrer">Hao Fei</a>
+          (<a href="mailto:haofei7419@gmail.com">haofei7419@gmail.com</a>);
+          <a href="https://sqwu.top/" target="_blank" rel="noreferrer">Shengqiong Wu</a>
+          (<a href="mailto:shengqiongwu@gmail.com">shengqiongwu@gmail.com</a>)
+        </p>
+      </div>
     </footer>
   </body>
 </html>
