@@ -146,7 +146,7 @@ const tracks = [
       },
       {
         code: "Salad",
-        venue: "NeurIPS 2024",
+        venue: "NeurIPS 2023",
         title: "Imagine That! Abstract-to-Intricate Text-to-Image Synthesis with Scene Graph Hallucination Diffusion",
         tldr: "Scene graph hallucination expands abstract prompts into richer scene structures before structure-guided diffusion renders the image.",
         image: "assets/works/salad.webp",
