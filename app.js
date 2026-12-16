@@ -6,16 +6,28 @@ const tracks = [
     blurb: "From static 2D perception to universal cross-modal and 4D dynamic scene graphs.",
     papers: [
       {
+        code: "OmniSG",
+        anchor: "omnisg",
+        isNew: true,
+        venue: "AAAI 2027 Workshop (GSR-VLM)",
+        title: "OmniSG: Omni-modal Scene Graph Parser",
+        tldr: "A training-free parser that produces grounded, open-vocabulary scene graphs for images, videos and 3D scenes, and also handles text and RGB-D input. Node-First parsing grounds every object before relations are predicted.",
+        image: "assets/works/omnisg.webp",
+        imageAlt: "Open-vocabulary scene graphs parsed by OmniSG from an image, a video with relation timelines, and a 3D point cloud.",
+        fig: "Fig. 1",
+        links: [
+          { label: "Paper", url: "https://arxiv.org/abs/2612.16466" },
+          { label: "Code", url: "https://github.com/scene-graph/OmniSG" },
+        ],
+      },
+      {
         code: "4D-LLM",
         venue: "CVPR 2025 · Highlight",
         title: "Learning 4D Panoptic Scene Graph Generation from Rich 2D Visual Scene",
         tldr: "End-to-end 4D panoptic scene graph generation with a 4D LLM, chained open-vocabulary inference, and 2D-to-4D transfer learning against scarce 4D supervision.",
-        modality: "4D",
-        graph: {
-          nodes: [["person", 22, 38], ["cup", 52, 18, 1], ["sofa", 30, 78], ["table", 78, 62]],
-          edges: [[0, 1, "holding"], [0, 2, "sitting on"], [1, 3, "placed on"]],
-          frames: true,
-        },
+        image: "assets/works/4d-llm.webp",
+        imageAlt: "4D panoptic scene graph: RGB-D video frames with panoptic masks above time-spanning relation triplets such as person-1 holding cup-1.",
+        fig: "Fig. 1a",
         links: [
           { label: "Project", url: "https://sqwu.top/PSG-4D-LLM/" },
           { label: "Paper", url: "https://arxiv.org/abs/2503.15019" },
@@ -28,6 +40,7 @@ const tracks = [
         tldr: "Universal Scene Graphs capture modality-invariant and modality-specific semantics for any combination of text, image, video and 3D inputs, parsed by USG-Par.",
         image: "assets/research/usg.webp",
         imageAlt: "Universal scene graph built from text, image, video and 3D point cloud views of the same scene.",
+        fig: "Fig. 1",
         links: [
           { label: "Project", url: "https://sqwu.top/USG/" },
           { label: "Paper", url: "https://arxiv.org/pdf/2503.15005" },
@@ -46,12 +59,9 @@ const tracks = [
         venue: "IEEE TPAMI 2024",
         title: "Enhancing Video-Language Representations with Structural Spatio-Temporal Alignment",
         tldr: "A plug-and-play scene graph framework that adds fine-grained spatial and temporal text-video alignment, improving 13 video-language models on 12 datasets.",
-        modality: "Video + Text",
-        graph: {
-          nodes: [["man", 20, 30], ["horse", 50, 58, 1], ["field", 82, 78], ["hat", 52, 16]],
-          edges: [[0, 1, "riding"], [1, 2, "running on"], [0, 3, "wearing"]],
-          frames: true,
-        },
+        image: "assets/works/finsta.webp",
+        imageAlt: "A sentence parsed into a textual scene graph and a video parsed into per-frame dynamic scene graphs linked over time.",
+        fig: "Fig. 1",
         links: [{ label: "Paper", url: "https://arxiv.org/abs/2406.19255" }],
       },
       {
@@ -59,11 +69,9 @@ const tracks = [
         venue: "ACL 2023",
         title: "Generating Visual Spatial Description via Holistic 3D Scene Understanding",
         tldr: "Target-centered 3D spatial scene graphs make visual spatial descriptions more faithful and diverse than 2D-only baselines.",
-        modality: "3D",
-        graph: {
-          nodes: [["sofa", 46, 50, 1], ["lamp", 16, 22], ["table", 78, 76], ["window", 82, 20]],
-          edges: [[1, 0, "left of"], [2, 0, "in front of"], [3, 0, "behind"]],
-        },
+        image: "assets/works/go3d-s2g.webp",
+        imageAlt: "2D versus 3D spatial modeling of two cars, and a scene graph whose subgraphs yield diverse spatial descriptions.",
+        fig: "Fig. 1",
         links: [
           { label: "Paper", url: "https://arxiv.org/abs/2305.11768" },
           { label: "Code", url: "https://github.com/zhaoyucs/VSD" },
@@ -74,11 +82,9 @@ const tracks = [
         venue: "ACL 2023",
         title: "Cross2StrA: Unpaired Cross-lingual Image Captioning with Cross-lingual Cross-modal Structure-pivoted Alignment",
         tldr: "Scene graphs and constituency trees serve as semantic and syntactic pivots to transfer captioning across modalities and languages.",
-        modality: "Image + Text",
-        graph: {
-          nodes: [["dog", 22, 60, 1], ["frisbee", 56, 22], ["grass", 50, 84], ["EN ⇄ ZH", 84, 54, 2]],
-          edges: [[0, 1, "catching"], [0, 2, "running on"], [1, 3, "pivot"]],
-        },
+        image: "assets/works/cross2stra.webp",
+        imageAlt: "Pivot-based cross-lingual captioning errors, visual versus language scene graphs, and English versus Chinese constituency trees.",
+        fig: "Fig. 1",
         links: [{ label: "Paper", url: "https://arxiv.org/abs/2305.12260" }],
       },
       {
@@ -86,12 +92,9 @@ const tracks = [
         venue: "ACM MM 2023",
         title: "Constructing Holistic Spatio-Temporal Scene Graph for Video Semantic Role Labeling",
         tldr: "A holistic spatio-temporal scene graph with a scene-event hierarchy improves salient event understanding for video semantic role labeling.",
-        modality: "Video",
-        graph: {
-          nodes: [["cook (event)", 50, 16, 1], ["chef", 18, 56], ["onion", 50, 80], ["knife", 82, 56]],
-          edges: [[0, 1, "agent"], [0, 2, "patient"], [0, 3, "instrument"]],
-          frames: true,
-        },
+        image: "assets/works/hostsg.webp",
+        imageAlt: "HostSG construction: video clips, key frames, per-clip dynamic scene graphs, merged and linked into one holistic spatio-temporal scene graph.",
+        fig: "Fig. 2a",
         links: [{ label: "Paper", url: "https://arxiv.org/abs/2308.05081" }],
       },
       {
@@ -99,11 +102,9 @@ const tracks = [
         venue: "ACL 2023 · Paper Award Nomination",
         title: "Information Screening whilst Exploiting! Multimodal Relation Extraction with Feature Denoising and Multimodal Topic Modeling",
         tldr: "Visual and textual scene graphs are fused into one cross-modal graph, denoised with a graph information bottleneck, and enriched with multimodal topics for relation extraction.",
-        modality: "Image + Text",
-        graph: {
-          nodes: [["player", 20, 34, 1], ["team", 74, 26], ["trophy", 46, 76], ["noise", 86, 78, 3]],
-          edges: [[0, 1, "member of"], [0, 2, "holding"], [2, 3, "pruned"]],
-        },
+        image: "assets/works/mre-ise.webp",
+        imageAlt: "A sentence and an image parsed into a textual scene graph and a visual scene graph with object, relation and attribute nodes.",
+        fig: "Fig. 2",
         links: [
           { label: "Paper", url: "https://arxiv.org/abs/2305.11719" },
           { label: "Code", url: "https://github.com/ChocoWu/MRE-ISE" },
@@ -114,11 +115,9 @@ const tracks = [
         venue: "ACL 2023",
         title: "Scene Graph as Pivoting: Inference-time Image-free Unsupervised Multimodal Machine Translation with Visual Scene Hallucination",
         tldr: "Pseudo visual scene graphs are hallucinated from text, so multimodal translation runs without images at inference time.",
-        modality: "Text → visual SG",
-        graph: {
-          nodes: [["girl", 20, 50, 1], ["umbrella", 54, 22], ["rain", 84, 40, 3], ["street", 58, 80, 3]],
-          edges: [[0, 1, "holding"], [1, 2, "under"], [0, 3, "walking on"]],
-        },
+        image: "assets/works/vsh.webp",
+        imageAlt: "Training uses language and visual scene graphs; at test time the visual scene graph is hallucinated from the language scene graph.",
+        fig: "Fig. 2",
         links: [
           { label: "Paper", url: "https://arxiv.org/abs/2305.12256" },
           { label: "Code", url: "https://github.com/scofield7419/UMMT-VSH" },
@@ -137,12 +136,9 @@ const tracks = [
         venue: "ACM MM 2023",
         title: "LayoutLLM-T2I: Eliciting Layout Guidance from LLM for Text-to-Image Generation",
         tldr: "An LLM plans scene layouts from the prompt, and object-interaction diffusion turns them into higher-faithfulness images.",
-        modality: "Text → Image",
-        graph: {
-          nodes: [["cat", 26, 58, 1], ["sofa", 52, 80], ["lamp", 82, 30], ["cushion", 30, 22]],
-          edges: [[0, 1, "lying on"], [2, 1, "beside"], [3, 0, "next to"]],
-          boxes: true,
-        },
+        image: "assets/works/layoutllm-t2i.webp",
+        imageAlt: "Framework: ChatGPT induces a layout from the prompt; text, relation and layout encoders condition a layout-aware diffusion U-Net.",
+        fig: "Fig. 2",
         links: [
           { label: "Project", url: "https://layoutllm-t2i.github.io/" },
           { label: "Paper", url: "https://arxiv.org/pdf/2308.05095" },
@@ -153,11 +149,9 @@ const tracks = [
         venue: "NeurIPS 2024",
         title: "Imagine That! Abstract-to-Intricate Text-to-Image Synthesis with Scene Graph Hallucination Diffusion",
         tldr: "Scene graph hallucination expands abstract prompts into richer scene structures before structure-guided diffusion renders the image.",
-        modality: "Text → Image",
-        graph: {
-          nodes: [["morning", 18, 30, 1], ["coffee", 50, 58, 3], ["table", 80, 82, 3], ["window", 78, 22, 3]],
-          edges: [[0, 1, "evokes"], [1, 2, "on"], [0, 3, "light through"]],
-        },
+        image: "assets/works/salad.webp",
+        imageAlt: "Failures of enriched prompts beside the proposed pipeline: an initial scene graph is imagined into an enriched scene graph, then rendered.",
+        fig: "Fig. 1",
         links: [
           { label: "Paper", url: "https://openreview.net/forum?id=hSTaTBIUCj" },
           { label: "Code", url: "https://github.com/ChocoWu/T2I-Salad" },
@@ -168,12 +162,9 @@ const tracks = [
         venue: "CVPR 2024",
         title: "Dysen-VDM: Empowering Dynamics-aware Text-to-Video Diffusion with LLMs",
         tldr: "LLM-planned dynamic scene graphs give text-to-video diffusion better action ordering, temporal coherence and motion.",
-        modality: "Text → Video",
-        graph: {
-          nodes: [["boy", 16, 58, 1], ["ball", 48, 34], ["goal", 84, 56], ["grass", 46, 84]],
-          edges: [[0, 1, "kicks"], [1, 2, "flies into"], [0, 3, "running on"]],
-          frames: true,
-        },
+        image: "assets/works/dysen-vdm.webp",
+        imageAlt: "Dysen-VDM architecture: a dynamic scene manager plans actions and enriched dynamic scene graphs that condition a 3D-UNet video diffusion model.",
+        fig: "Fig. 2",
         links: [
           { label: "Project", url: "https://haofei.vip/Dysen-VDM/" },
           { label: "Paper", url: "https://arxiv.org/abs/2308.13812" },
@@ -199,46 +190,6 @@ function curve(x1, y1, x2, y2, bend = 0.18) {
   return { d: `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`, lx: (x1 + 2 * cx + x2) / 4, ly: (y1 + 2 * cy + y2) / 4 };
 }
 
-function miniGraph(paper, idx) {
-  const W = 480;
-  const H = 300;
-  const g = paper.graph;
-  const px = (v) => 40 + (v / 100) * (W - 80);
-  const py = (v) => 34 + (v / 100) * (H - 68);
-  const nodes = g.nodes.map(([label, x, y, kind = 0]) => ({ label, x: px(x), y: py(y), kind }));
-  let out = `<svg class="mini" viewBox="0 0 ${W} ${H}" role="img" aria-label="Schematic scene graph for ${esc(paper.code)}">`;
-  out += `<defs><marker id="arr${idx}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mini__arrow"/></marker></defs>`;
-  if (g.frames) {
-    for (let i = 0; i < 3; i++) {
-      out += `<rect class="mini__frame" x="${W - 132 + i * 14}" y="${16 + i * 8}" width="96" height="60" rx="8" />`;
-    }
-  }
-  if (g.boxes) {
-    nodes.forEach((n) => {
-      out += `<rect class="mini__box" x="${n.x - 46}" y="${n.y - 30}" width="92" height="60" rx="6" />`;
-    });
-  }
-  g.edges.forEach(([a, b, rel]) => {
-    const A = nodes[a];
-    const B = nodes[b];
-    const ang = Math.atan2(B.y - A.y, B.x - A.x);
-    const r = 15;
-    const c = curve(A.x + Math.cos(ang) * r, A.y + Math.sin(ang) * r, B.x - Math.cos(ang) * (r + 4), B.y - Math.sin(ang) * (r + 4));
-    const dashed = A.kind === 3 || B.kind === 3 ? " mini__edge--dash" : "";
-    out += `<path class="mini__edge${dashed}" d="${c.d}" marker-end="url(#arr${idx})" />`;
-    const w = rel.length * 6.6 + 16;
-    out += `<g class="mini__rel"><rect x="${c.lx - w / 2}" y="${c.ly - 11}" width="${w}" height="22" rx="11"/><text x="${c.lx}" y="${c.ly + 4}">${esc(rel)}</text></g>`;
-  });
-  nodes.forEach((n) => {
-    const cls = ["mini__node", n.kind === 1 ? "is-focus" : "", n.kind === 2 ? "is-alt" : "", n.kind === 3 ? "is-ghost" : ""].join(" ");
-    out += `<g class="${cls}"><circle cx="${n.x}" cy="${n.y}" r="12"/><circle class="core" cx="${n.x}" cy="${n.y}" r="4.5"/>`;
-    const below = n.y < H / 2 ? n.y - 20 : n.y + 30;
-    out += `<text x="${n.x}" y="${below}">${esc(n.label)}</text></g>`;
-  });
-  out += `</svg>`;
-  return out;
-}
-
 function renderTracks() {
   const root = document.getElementById("track-root");
   if (!root) return;
@@ -250,18 +201,16 @@ function renderTracks() {
       const cards = track.papers
         .map((p) => {
           idx += 1;
-          const media = p.image
-            ? `<img src="${p.image}" alt="${esc(p.imageAlt)}" loading="lazy" />`
-            : `${miniGraph(p, idx)}<span class="mini__tag">${esc(p.modality)} · schematic</span>`;
+          const media = `<a class="fig" href="${p.image}" data-zoom aria-label="Open ${esc(p.code)} ${esc(p.fig)} at full size"><img src="${p.image}" alt="${esc(p.imageAlt)}" loading="lazy" /></a><span class="fig__tag">${esc(p.fig)} · click to enlarge</span>`;
           const links = p.links
             .map((l, i) => `<a class="btn ${i === 0 ? "btn--solid" : ""}" href="${l.url}" target="_blank" rel="noreferrer">${l.label}</a>`)
             .join("");
           return `
-          <article class="card card--paper ${idx % 2 === 0 ? "is-flip" : ""}">
+          <article class="card card--paper${idx % 2 === 0 ? " is-flip" : ""}${p.isNew ? " card--new" : ""}"${p.anchor ? ` id="${p.anchor}"` : ""}>
             <span class="spine-node" aria-hidden="true"></span>
-            <div class="card__media ${p.image ? "card__media--img" : "card__media--graph"}">${media}</div>
+            <div class="card__media card__media--fig">${media}</div>
             <div class="card__body">
-              <div class="badges"><span class="badge badge--code">${esc(p.code)}</span><span class="badge">${esc(p.venue)}</span></div>
+              <div class="badges"><span class="badge badge--code">${esc(p.code)}</span>${p.isNew ? '<span class="badge badge--coral">New</span>' : ""}<span class="badge">${esc(p.venue)}</span></div>
               <h3>${esc(p.title)}</h3>
               <p class="justify">${esc(p.tldr)}</p>
               <div class="actions">${links}</div>
@@ -434,6 +383,33 @@ function activeNav() {
   targets.forEach((t) => obs.observe(t));
 }
 
+function figureZoom() {
+  const dlg = document.createElement("dialog");
+  dlg.className = "lightbox";
+  dlg.innerHTML = `<button class="lightbox__close" type="button" aria-label="Close">&times;</button><img alt="" /><p class="lightbox__cap"></p>`;
+  document.body.appendChild(dlg);
+  if (typeof dlg.showModal !== "function") return;
+  const img = dlg.querySelector("img");
+  const cap = dlg.querySelector(".lightbox__cap");
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-zoom]");
+    if (!a) return;
+    e.preventDefault();
+    const src = a.querySelector("img");
+    img.src = a.getAttribute("href");
+    img.alt = src ? src.alt : "";
+    const card = a.closest(".card");
+    const code = card ? card.querySelector(".badge--code") : null;
+    const tag = card ? card.querySelector(".fig__tag") : null;
+    cap.textContent = [code && code.textContent, tag && tag.textContent.split(" · ")[0]].filter(Boolean).join(" · ");
+    dlg.showModal();
+  });
+  dlg.addEventListener("click", (e) => {
+    if (e.target !== img) dlg.close();
+  });
+}
+
 renderTracks();
 heroGraph();
+figureZoom();
 activeNav();
