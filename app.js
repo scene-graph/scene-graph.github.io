@@ -201,7 +201,7 @@ function renderTracks() {
       const cards = track.papers
         .map((p) => {
           idx += 1;
-          const media = `<a class="fig" href="${p.image}" data-zoom aria-label="Open ${esc(p.code)} ${esc(p.fig)} at full size"><img src="${p.image}" alt="${esc(p.imageAlt)}" loading="lazy" /></a><span class="fig__tag">${esc(p.fig)} · click to enlarge</span>`;
+          const media = `<a class="fig" href="${p.image}" data-zoom aria-label="Open ${esc(p.code)} ${esc(p.fig)} at full size"><img src="${p.image}" alt="${esc(p.imageAlt)}" loading="lazy" /></a>`;
           const links = p.links
             .map((l, i) => `<a class="btn ${i === 0 ? "btn--solid" : ""}" href="${l.url}" target="_blank" rel="noreferrer">${l.label}</a>`)
             .join("");
@@ -400,8 +400,7 @@ function figureZoom() {
     img.alt = src ? src.alt : "";
     const card = a.closest(".card");
     const code = card ? card.querySelector(".badge--code") : null;
-    const tag = card ? card.querySelector(".fig__tag") : null;
-    cap.textContent = [code && code.textContent, tag && tag.textContent.split(" · ")[0]].filter(Boolean).join(" · ");
+    cap.textContent = code ? code.textContent : "";
     dlg.showModal();
   });
   dlg.addEventListener("click", (e) => {

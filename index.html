@@ -66,7 +66,7 @@
             </div>
           </div>
 
-          <a class="news" href="#omnisg"><span class="news__tag">New</span><span><b>OmniSG</b>: a training-free, omni-modal scene graph parser for images, videos and 3D scenes</span></a>
+          <a class="news" href="#survey"><span class="news__tag">New</span><span><b>Survey</b>: Rethinking Scene Graphs in the Foundation Model Era, now on arXiv</span></a>
 
           <div class="track-chips" aria-label="Research directions">
             <a href="#track-parsing" class="chip"><b>I</b> SG Generation / Parsing <i id="count-parsing"></i></a>
@@ -170,19 +170,30 @@
               </div>
             </div>
           </article>
-          <article class="card card--resource card--muted">
-            <div class="card__media card__media--list" aria-hidden="true">
-              <div class="survey-mark">
-                <span></span><span></span><span></span><span></span>
-              </div>
+          <article class="card card--paper" id="survey">
+            <div class="card__media card__media--fig">
+              <a class="fig" href="assets/works/survey.webp" data-zoom aria-label="Open survey Fig. 1 at full size">
+                <img
+                  src="assets/works/survey.webp"
+                  alt="The same living room in four scene graphs: (a) describe an observation, (b) describe an environment, (c) keep up with change, (d) support action, leading from visual relations to a world-state abstraction."
+                  width="2200"
+                  height="605"
+                  loading="lazy"
+                />
+              </a>
             </div>
             <div class="card__body">
-              <div class="badges"><span class="badge badge--coral">In preparation</span><span class="badge">Survey</span></div>
-              <h3>SG-SI Survey</h3>
+              <div class="badges"><span class="badge badge--coral">arXiv 2026</span><span class="badge">Survey</span></div>
+              <h3>Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions</h3>
               <p class="justify">
-                A forthcoming review of scene graph structured intelligence: taxonomy, methods, benchmarks and open
-                problems. The link will be added once it is available.
+                When is an explicit scene graph still worth building? This survey covers scene graphs of images, text,
+                videos, 3D scenes and 4D sequences: how they are constructed, used and evaluated, and whether they keep
+                all the information that each downstream task needs, which we call state sufficiency.
               </p>
+              <div class="actions">
+                <a class="btn btn--solid" href="https://scene-graph.github.io/survey/" target="_blank" rel="noreferrer">Project page</a>
+                <a class="btn" href="https://arxiv.org/abs/2612.41457" target="_blank" rel="noreferrer">Paper</a>
+              </div>
             </div>
           </article>
         </div>
